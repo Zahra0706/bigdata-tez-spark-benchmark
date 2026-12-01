@@ -82,3 +82,6 @@ spark-warehouse/
 !/data/README.md
 !/data/.gitkeep
 
+
+# Local configuration backups
+/config/backup/

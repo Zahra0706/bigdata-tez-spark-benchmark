@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<configuration>
+
+    <property>
+        <name>fs.defaultFS</name>
+        <value>hdfs://localhost:9000</value>
+    </property>
+
+    <property>
+        <name>hadoop.tmp.dir</name>
+        <value>/home/zahrae/bigdata/storage/tmp</value>
+    </property>
+
+</configuration>
