@@ -1,0 +1,63 @@
+{
+    "dataset": "MovieLens 1M",
+    "movies": {
+        "rows": 3883,
+        "expected_rows": 3883,
+        "invalid_columns": 0,
+        "missing_values": 0,
+        "invalid_ids": 0,
+        "duplicate_ids": 0,
+        "valid": true
+    },
+    "users": {
+        "rows": 6040,
+        "expected_rows": 6040,
+        "invalid_columns": 0,
+        "missing_values": 0,
+        "invalid_ids": 0,
+        "duplicate_ids": 0,
+        "valid": true
+    },
+    "volumes": {
+        "100k": {
+            "rows": 100000,
+            "expected_rows": 100000,
+            "invalid_columns": 0,
+            "missing_values": 0,
+            "invalid_numeric_values": 0,
+            "invalid_ratings": 0,
+            "unknown_movies": 0,
+            "unknown_users": 0,
+            "duplicate_user_movie_pairs": 0,
+            "invalid_timestamps": 0,
+            "valid": true
+        },
+        "500k": {
+            "rows": 500000,
+            "expected_rows": 500000,
+            "invalid_columns": 0,
+            "missing_values": 0,
+            "invalid_numeric_values": 0,
+            "invalid_ratings": 0,
+            "unknown_movies": 0,
+            "unknown_users": 0,
+            "duplicate_user_movie_pairs": 0,
+            "invalid_timestamps": 0,
+            "valid": true
+        },
+        "1m": {
+            "rows": 1000209,
+            "expected_rows": 1000209,
+            "invalid_columns": 0,
+            "missing_values": 0,
+            "invalid_numeric_values": 0,
+            "invalid_ratings": 0,
+            "unknown_movies": 0,
+            "unknown_users": 0,
+            "duplicate_user_movie_pairs": 0,
+            "invalid_timestamps": 0,
+            "valid": true
+        }
+    },
+    "valid": true
+}

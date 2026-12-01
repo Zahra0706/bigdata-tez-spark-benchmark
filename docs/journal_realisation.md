@@ -32,3 +32,15 @@
 - Benchmark.
 - Pipeline Airflow.
 - Dashboard Streamlit.
+
+## Validation de la qualité des données MovieLens
+
+- Contrôle de la volumétrie des datasets.
+- Vérification de la complétude des données.
+- Détection des doublons.
+- Validation des notes et des identifiants.
+- Contrôle de l'intégrité référentielle.
+- Génération d'un rapport JSON de qualité.
+- Vérification SHA256 des fichiers locaux et HDFS.
+- Validation des trois volumes expérimentaux.
+
