@@ -56,3 +56,36 @@
 - Contrôle des comptages avec Apache Tez.
 - Vérification des applications dans YARN.
 
+
+## Résolution du conflit Beeline
+
+### Problème
+
+La connexion JDBC Embedded échouait avec :
+
+org/apache/hive/service/cli/thrift/EmbeddedThriftBinaryCLIService
+Connection is already closed.
+
+### Diagnostic
+
+Conflit probable entre les exécutables Beeline fournis
+par Apache Spark et Apache Hive dans la variable PATH.
+
+### Solution
+
+Utilisation explicite du client Hive :
+
+"$HIVE_HOME/bin/beeline" -u "jdbc:hive2:///" -n "$USER"
+
+Priorisation du répertoire Hive dans ~/.bashrc :
+
+export PATH=$HIVE_HOME/bin:$PATH
+
+### Résultats
+
+- Connexion Hive 4.0.1 rétablie.
+- Moteur Tez opérationnel.
+- Cinq tables externes créées et validées.
+- Application Tez terminée avec succès dans YARN.
+- Comptages conformes aux fichiers MovieLens sources.
+
