@@ -1,0 +1,84 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Dataset
+data/ml-1m/
+data/processed/
+*.zip
+*.dat
+*.tsv
+*.tar.gz
+
+# Logs and temporary files
+*.log
+logs/
+tmp/
+*.pid
+
+# Local configurations and secrets
+.env
+*.pem
+*.key
+.ssh/
+config/backup/bashrc.backup
+metastore_db/
+derby.log
+
+# Airflow runtime
+airflow/airflow.db
+airflow/airflow.cfg
+airflow/logs/
+airflow/webserver_config.py
+
+# IDE
+.vscode/
+.idea/
+
+# Benchmark temporary outputs
+results/raw_outputs/
+
+# Large video files
+*.mp4
+*.mkv
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Installation binaries
+*.jar
+*.tgz
+*.tar
+*.class
+*.whl
+
+# Databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Credentials
+.env.*
+!.env.example
+credentials.json
+secrets.json
+*.jks
+*.p12
+
+# Generated files
+*.crc
+.sparkStaging/
+spark-warehouse/
+
+# Local configuration backups
+*.bak
+*.backup
+
+# Dataset files: deny by default
+/data/*
+!/data/README.md
+!/data/.gitkeep
+

@@ -1,0 +1,34 @@
+# Journal de réalisation du projet
+
+## 30 novembre 2026
+
+- Installation et validation de Hadoop 3.3.6.
+- Configuration HDFS et YARN.
+- Validation du WordCount MapReduce.
+- Installation de Hive 4.0.1 et Tez 0.10.4.
+- Configuration du Metastore Derby.
+- Correction des problèmes de connexion Beeline.
+- Correction du classpath Tez.
+- Validation du WordCount Hive sur Tez.
+
+## 1 décembre 2026
+
+- Installation de Spark 3.5.8.
+- Validation SparkPi sur YARN.
+- Validation du WordCount Spark SQL.
+- Installation de Pig 0.18.0.
+- Configuration du JobHistory Server.
+- Validation du WordCount Pig.
+- Téléchargement de MovieLens 1M.
+- Conversion des fichiers DAT en TSV.
+- Préparation des volumes 100K, 500K et 1M.
+- Chargement des données dans HDFS.
+
+## Prochaines étapes
+
+- Validation de la qualité des données.
+- Création des tables Hive.
+- Implémentation des requêtes comparatives.
+- Benchmark.
+- Pipeline Airflow.
+- Dashboard Streamlit.
