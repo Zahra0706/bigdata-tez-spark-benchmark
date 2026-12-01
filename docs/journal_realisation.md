@@ -44,3 +44,15 @@
 - Vérification SHA256 des fichiers locaux et HDFS.
 - Validation des trois volumes expérimentaux.
 
+
+## Création et validation des tables Hive
+
+- Création de la base de données movielens.
+- Définition de cinq tables externes Hive.
+- Association des tables aux fichiers TSV dans HDFS.
+- Vérification des schémas et des types de données.
+- Vérification des emplacements HDFS.
+- Validation de la lecture des données.
+- Contrôle des comptages avec Apache Tez.
+- Vérification des applications dans YARN.
+
