@@ -423,8 +423,8 @@ echantillonnage aleatoire representatif.
 - [x] Telechargement MovieLens 1M
 - [x] Preparation des trois volumes
 - [x] Chargement des donnees dans HDFS
-- [ ] Validation approfondie de la qualite des donnees
-- [ ] Creation des tables Hive MovieLens
+- [x] Validation approfondie de la qualite des donnees
+- [x] Creation des tables Hive MovieLens
 - [ ] Implementation des traitements comparatifs
 - [ ] Automatisation du benchmark
 - [ ] Pipeline ETL Airflow
