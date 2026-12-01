@@ -429,18 +429,6 @@ echantillonnage aleatoire representatif.
 - [ ] Automatisation du benchmark
 - [ ] Pipeline ETL Airflow
 - [ ] Dashboard Streamlit
-- [ ] Rapport tutoriel
-- [ ] Video demonstrative
-
-## 18. Livrables
-
-1. Dossier des installations et configurations.
-2. Depot GitHub documente et reproductible.
-3. Video demonstrative de 10 minutes maximum.
-4. Rapport sous forme de tutoriel.
-5. Dossier de references techniques et scientifiques.
-
-Les documents seront completes progressivement dans `docs/`.
 
 ## 19. References
 
@@ -455,18 +443,9 @@ Les documents seront completes progressivement dans `docs/`.
 - [Microsoft WSL](https://learn.microsoft.com/windows/wsl/)
 
 ## 20. Auteurs
-
-Projet academique realise a l'ENSA El Jadida.
-
-**Filiere :** Ingenierie Informatique et Technologies Emergentes
-
-**Option :** Big Data
-
-**Annee universitaire :** 2026-2027
-
-- Zahra Chokri
-- Second membre du binome : a completer
+- CHOKRI Zahra
+- RAZZOUK Majda
 
 ---
 
-Projet academique en cours de developpement.
+Projet en cours de developpement.
