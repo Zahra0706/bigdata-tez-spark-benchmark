@@ -89,3 +89,24 @@ export PATH=$HIVE_HOME/bin:$PATH
 - Application Tez terminée avec succès dans YARN.
 - Comptages conformes aux fichiers MovieLens sources.
 
+
+## Q1 - Projection
+
+- Implementation HiveQL avec Tez.
+- Implementation Spark SQL sur YARN.
+- Implementation Pig Latin avec MapReduce.
+- Validation sur le volume 100K.
+- 100000 lignes produites par chaque moteur.
+- Aucune ligne invalide.
+- Empreintes SHA256 identiques a la reference.
+- Applications YARN terminees avec succes.
+
+## Q2 - Filtrage
+
+- Selection des evaluations dont la note est >= 4.
+- Implementation equivalente dans les trois moteurs.
+- Utilisation d'une reference independante avec AWK.
+- Validation des schemas et du nombre de lignes.
+- Validation comparative par SHA256.
+- Verification des applications YARN.
+
