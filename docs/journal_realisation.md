@@ -124,3 +124,21 @@ export PATH=$HIVE_HOME/bin:$PATH
 - Generation du rapport JSON de validation.
 - Verification des applications YARN.
 
+
+## Q4 - Jointure et agregation
+
+- Lecture des datasets Ratings et Movies.
+- Jointure interne sur movie_id.
+- Agregation par identifiant et titre du film.
+- Implementation HiveQL avec Tez.
+- Implementation Spark SQL sur YARN.
+- Implementation Pig Latin avec MapReduce.
+- Validation fonctionnelle sur le volume 100K.
+- Comparaison exacte des identifiants et des titres.
+- Comparaison des comptages et des moyennes.
+- Generation du rapport JSON de validation.
+- Observation des plans et applications distribuees.
+
+Les quatre traitements comparatifs Q1, Q2, Q3 et Q4
+sont valides sur le volume 100K.
+
