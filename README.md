@@ -340,6 +340,20 @@ valides par leurs executions sur YARN.
 Chaque traitement sera implemente dans les trois technologies
 HiveQL, Spark SQL et Pig Latin.
 
+### Validation fonctionnelle sur le volume 100K
+
+| Traitement | Hive/Tez | Spark SQL | Pig/MapReduce |
+|---|---|---|---|
+| Q1 - Projection | PASS | PASS | PASS |
+| Q2 - Filtrage | PASS | PASS | PASS |
+| Q3 - Agregation | PASS | PASS | PASS |
+| Q4 - Jointure | PASS | PASS | PASS |
+
+Les 12 implementations sont validees sur le volume 100K.
+
+Les validations sur les volumes 500K et 1M ainsi que
+les mesures experimentales restent a realiser.
+
 ## 12. Methodologie du benchmark
 
 Le protocole experimental previsionnel comprend :
@@ -381,19 +395,6 @@ Le dashboard Streamlit prevu permettra de comparer :
 - Les performances selon le volume de donnees.
 - Les performances par type de traitement.
 - La variabilite des mesures experimentales.
-
-## 15. Difficultes techniques rencontrees
-
-| Probleme | Solution appliquee |
-|---|---|
-| Limitations de Cloudera QuickStart | Migration vers Ubuntu WSL2 |
-| Beeline sans connexion JDBC | Connexion JDBC Embedded |
-| DAGAppMaster introuvable | Deploiement des bibliotheques Tez dans HDFS |
-| Configuration Tez non disponible dans Hive | Ajout des proprietes dans hive-site.xml |
-| Connexion HDFS et YARN refusee | Redemarrage des services Hadoop |
-| JobHistory Server indisponible | Configuration et demarrage du service |
-
-Ces difficultes seront detaillees dans le rapport tutoriel.
 
 ## 16. Limites experimentales
 
