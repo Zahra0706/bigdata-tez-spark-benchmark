@@ -1,0 +1,55 @@
+{
+    "query": "Q4",
+    "volume": "500k",
+    "tolerance": 1e-09,
+    "expected_movies": 3618,
+    "expected_total_ratings": 500000,
+    "engines": {
+        "hive": {
+            "movie_count": 3618,
+            "expected_movies": 3618,
+            "total_ratings": 500000,
+            "expected_total_ratings": 500000,
+            "invalid_rows": 0,
+            "duplicate_movie_ids": 0,
+            "missing_movies": 0,
+            "unexpected_movies": 0,
+            "title_mismatches": 0,
+            "count_mismatches": 0,
+            "average_mismatches": 0,
+            "max_average_error": 0.0,
+            "valid": true
+        },
+        "spark": {
+            "movie_count": 3618,
+            "expected_movies": 3618,
+            "total_ratings": 500000,
+            "expected_total_ratings": 500000,
+            "invalid_rows": 0,
+            "duplicate_movie_ids": 0,
+            "missing_movies": 0,
+            "unexpected_movies": 0,
+            "title_mismatches": 0,
+            "count_mismatches": 0,
+            "average_mismatches": 0,
+            "max_average_error": 0.0,
+            "valid": true
+        },
+        "pig": {
+            "movie_count": 3618,
+            "expected_movies": 3618,
+            "total_ratings": 500000,
+            "expected_total_ratings": 500000,
+            "invalid_rows": 0,
+            "duplicate_movie_ids": 0,
+            "missing_movies": 0,
+            "unexpected_movies": 0,
+            "title_mismatches": 0,
+            "count_mismatches": 0,
+            "average_mismatches": 0,
+            "max_average_error": 0.0,
+            "valid": true
+        }
+    },
+    "valid": true
+}
