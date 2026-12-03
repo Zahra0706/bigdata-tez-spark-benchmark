@@ -110,3 +110,17 @@ export PATH=$HIVE_HOME/bin:$PATH
 - Validation comparative par SHA256.
 - Verification des applications YARN.
 
+
+## Q3 - Aggregation des evaluations par film
+
+- Implementation GROUP BY avec HiveQL et Tez.
+- Implementation GROUP BY avec Spark SQL.
+- Implementation GROUP et FOREACH avec Pig Latin.
+- Calcul du nombre et de la moyenne des evaluations.
+- Validation fonctionnelle sur le volume 100K.
+- Construction d'une reference independante en Python.
+- Comparaison exacte des identifiants et des comptages.
+- Comparaison des moyennes avec une tolerance de 1e-9.
+- Generation du rapport JSON de validation.
+- Verification des applications YARN.
+
