@@ -1,0 +1,14 @@
+{
+    "total_attempts": 109,
+    "successful_runs": 108,
+    "excluded_attempts": 1,
+    "statistical_groups": 36,
+    "repetitions_per_group": 3,
+    "baseline": "hive",
+    "wins": {
+        "hive": 0,
+        "spark": 3,
+        "pig": 9
+    },
+    "valid": true
+}
