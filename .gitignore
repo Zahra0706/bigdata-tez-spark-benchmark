@@ -85,3 +85,4 @@ spark-warehouse/
 
 # Local configuration backups
 /config/backup/
+/results/benchmark/backups/
