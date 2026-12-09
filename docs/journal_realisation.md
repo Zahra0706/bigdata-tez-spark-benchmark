@@ -142,3 +142,20 @@ export PATH=$HIVE_HOME/bin:$PATH
 Les quatre traitements comparatifs Q1, Q2, Q3 et Q4
 sont valides sur le volume 100K.
 
+
+## Finalisation du benchmark experimental
+
+- Six experiences pilotes realisees avec succes.
+- 108 experiences officielles validees sur 109 tentatives.
+- Correction du controle premature du statut YARN.
+- Introduction du polling des applications distribuees.
+- Reprise des experiences sans duplication.
+- Validation automatique de chaque resultat.
+- Nettoyage des sorties temporaires HDFS.
+- Calcul de la moyenne, mediane et ecart-type.
+- Calcul du coefficient de variation et du debit.
+- Calcul du speedup par rapport a Hive/Tez.
+- Generation du fichier summary.csv.
+- Generation du rapport analysis_report.json.
+- Conservation des mesures originales pour la tracabilite.
+
