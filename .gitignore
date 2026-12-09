@@ -86,3 +86,11 @@ spark-warehouse/
 # Local configuration backups
 /config/backup/
 /results/benchmark/backups/
+
+# Apache Airflow local environment
+/.venv-airflow/
+/airflow/__pycache__/
+/airflow/logs/
+/airflow/airflow.db
+/airflow/airflow.cfg
+/airflow/webserver_config.py
