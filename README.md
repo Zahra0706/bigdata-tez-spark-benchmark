@@ -426,9 +426,9 @@ echantillonnage aleatoire representatif.
 - [x] Chargement des donnees dans HDFS
 - [x] Validation approfondie de la qualite des donnees
 - [x] Creation des tables Hive MovieLens
-- [ ] Implementation des traitements comparatifs
-- [ ] Automatisation du benchmark
-- [ ] Pipeline ETL Airflow
+- [x] Implementation des traitements comparatifs
+- [x] Automatisation du benchmark
+- [x] Pipeline ETL Airflow
 - [ ] Dashboard Streamlit
 
 ## 19. References
