@@ -159,3 +159,20 @@ sont valides sur le volume 100K.
 - Generation du rapport analysis_report.json.
 - Conservation des mesures originales pour la tracabilite.
 
+
+## Orchestration Apache Airflow
+
+- Installation Apache Airflow 2.10.5 avec Python 3.10.
+- Configuration SQLite et SequentialExecutor.
+- Validation du DAG bigdata_healthcheck.
+- Quatre taches de verification executees avec succes.
+- Developpement du DAG movielens_etl.
+- Orchestration des huit taches du pipeline.
+- Extraction et transformation MovieLens.
+- Validation de la qualite des donnees.
+- Chargement HDFS idempotent.
+- Verification des empreintes SHA256.
+- Creation et validation des tables Hive avec Tez.
+- Test de reproductibilite du pipeline.
+- Conservation des 108 mesures du benchmark.
+
