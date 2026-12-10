@@ -176,3 +176,20 @@ sont valides sur le volume 100K.
 - Test de reproductibilite du pipeline.
 - Conservation des 108 mesures du benchmark.
 
+
+## Dashboard interactif Streamlit
+
+- Installation de Streamlit 1.44.1.
+- Utilisation de Pandas et Plotly.
+- Creation d'un environnement virtuel independant.
+- Chargement des 108 mesures experimentales.
+- Exploitation des 36 groupes statistiques.
+- Filtres par moteur, traitement et volume.
+- Visualisation des temps d'execution.
+- Analyse du speedup et du debit.
+- Analyse de la variabilite des performances.
+- Consultation des repetitions individuelles.
+- Export des resultats au format CSV.
+- Documentation du protocole et des limites.
+- Publication du dashboard sur GitHub.
+
