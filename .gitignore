@@ -94,3 +94,7 @@ spark-warehouse/
 /airflow/airflow.db
 /airflow/airflow.cfg
 /airflow/webserver_config.py
+
+# Streamlit local environment
+/.venv-dashboard/
+/.streamlit/secrets.toml
