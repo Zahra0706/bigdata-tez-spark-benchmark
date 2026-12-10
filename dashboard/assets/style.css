@@ -1,0 +1,222 @@
+/* =========================================
+   GLOBAL LAYOUT
+   ========================================= */
+
+.stApp {
+    background-color: #F3F6FA;
+}
+
+.block-container {
+    max-width: 1500px;
+    padding-top: 2.5rem;
+    padding-bottom: 2rem;
+    padding-left: 2.5rem;
+    padding-right: 2.5rem;
+}
+
+[data-testid="stHeader"] {
+    background: #F3F6FA;
+}
+
+h1, h2, h3 {
+    color: #14243B;
+    letter-spacing: -0.4px;
+}
+
+h1 {
+    font-size: 2.1rem;
+    font-weight: 700;
+}
+
+h2 {
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+h3 {
+    font-size: 1.15rem;
+    font-weight: 600;
+}
+
+hr {
+    border-color: #DCE3EC;
+}
+
+
+/* =========================================
+   SIDEBAR
+   ========================================= */
+
+[data-testid="stSidebar"] {
+    background-color: #14243B;
+    border-right: 1px solid #263B55;
+}
+
+[data-testid="stSidebar"] h1,
+[data-testid="stSidebar"] h2,
+[data-testid="stSidebar"] h3,
+[data-testid="stSidebar"] label,
+[data-testid="stSidebar"] p {
+    color: #E2E8F0;
+}
+
+[data-testid="stSidebar"] h1 {
+    font-size: 1.35rem;
+    font-weight: 650;
+}
+
+[data-testid="stSidebar"] hr {
+    border-color: #34465D;
+}
+
+[data-testid="stSidebar"] [data-testid="stCaptionContainer"] p {
+    color: #94A3B8;
+    font-size: 0.75rem;
+}
+
+[data-testid="stSidebar"] [data-baseweb="select"] {
+    background-color: #FFFFFF;
+    border-radius: 6px;
+}
+
+[data-testid="stSidebar"] [data-baseweb="tag"] {
+    background-color: #2563EB;
+    border-radius: 4px;
+}
+
+[data-testid="stSidebar"] [data-baseweb="tag"] span {
+    color: #FFFFFF;
+}
+
+[data-testid="stSidebar"] .stButton button {
+    width: 100%;
+    background-color: #263B55;
+    color: #FFFFFF;
+    border: 1px solid #526783;
+    border-radius: 6px;
+}
+
+
+/* =========================================
+   KPI CARDS
+   ========================================= */
+
+[data-testid="stMetric"] {
+    background-color: #FFFFFF;
+    padding: 20px;
+    border: 1px solid #DFE5ED;
+    border-radius: 9px;
+    min-height: 120px;
+}
+
+[data-testid="stMetricLabel"] p {
+    color: #64748B;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+[data-testid="stMetricValue"] {
+    color: #14243B;
+    font-size: 2rem;
+    font-weight: 650;
+}
+
+
+/* =========================================
+   NAVIGATION TABS
+   ========================================= */
+
+.stTabs [data-baseweb="tab-list"] {
+    gap: 8px;
+    background-color: #FFFFFF;
+    padding: 7px;
+    border-radius: 8px;
+    border: 1px solid #DFE5ED;
+    flex-wrap: wrap;
+}
+
+.stTabs [data-baseweb="tab"] {
+    height: 42px;
+    padding: 8px 18px;
+    border-radius: 6px;
+    font-weight: 500;
+    color: #64748B;
+}
+
+.stTabs [aria-selected="true"] {
+    background-color: #E7EFFD;
+    color: #1D4ED8;
+}
+
+.stTabs [data-baseweb="tab-highlight"] {
+    background-color: transparent;
+}
+
+
+/* =========================================
+   CHARTS AND TABLES
+   ========================================= */
+
+[data-testid="stPlotlyChart"] {
+    background-color: #FFFFFF;
+    border: 1px solid #DFE5ED;
+    border-radius: 9px;
+    padding: 12px;
+    margin-bottom: 12px;
+}
+
+[data-testid="stDataFrame"] {
+    background-color: #FFFFFF;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid #DFE5ED;
+}
+
+[data-testid="stExpander"] {
+    background-color: #FFFFFF;
+    border-radius: 7px;
+}
+
+
+/* =========================================
+   BUTTONS
+   ========================================= */
+
+.stDownloadButton button {
+    background-color: #14243B;
+    border: 1px solid #14243B;
+    border-radius: 6px;
+    color: #FFFFFF;
+    font-weight: 500;
+}
+
+.stDownloadButton button:hover {
+    background-color: #263B55;
+    border-color: #263B55;
+    color: #FFFFFF;
+}
+
+
+/* =========================================
+   RESPONSIVE LAYOUT
+   ========================================= */
+
+@media (max-width: 768px) {
+    .block-container {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+
+    h1 {
+        font-size: 1.6rem;
+    }
+
+    .stTabs [data-baseweb="tab"] {
+        padding: 6px 10px;
+    }
+
+    [data-testid="stMetric"] {
+        padding: 12px;
+        min-height: 90px;
+    }
+}

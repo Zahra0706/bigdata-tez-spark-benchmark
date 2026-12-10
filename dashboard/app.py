@@ -12,13 +12,25 @@ import streamlit as st
 
 st.set_page_config(
     page_title="Big Data Benchmark",
-    page_icon="📊",
+    page_icon=str(
+        Path(__file__).resolve().parent
+        / "assets" / "favicon.png"
+    ),
     layout="wide",
     initial_sidebar_state="expanded"
 )
 
 ROOT = Path(__file__).resolve().parents[1]
 RESULTS = ROOT / "results" / "benchmark"
+
+ASSETS = Path(__file__).resolve().parent / "assets"
+
+css = (ASSETS / "style.css").read_text(encoding="utf-8")
+
+st.markdown(
+    f"<style>{css}</style>",
+    unsafe_allow_html=True
+)
 
 ENGINE_LABELS = {
     "hive": "Hive / Tez",
@@ -101,6 +113,30 @@ def load_data():
             VOLUME_LABELS
         )
 
+    for frame in [summary, valid_runs]:
+
+        frame["Volume"] = pd.Categorical(
+            frame["Volume"],
+            categories=VOLUME_ORDER,
+            ordered=True
+        )
+
+        frame["Traitement"] = pd.Categorical(
+            frame["Traitement"],
+            categories=QUERY_ORDER,
+            ordered=True
+        )
+
+        frame["Moteur"] = pd.Categorical(
+            frame["Moteur"],
+            categories=ENGINE_ORDER,
+            ordered=True
+        )
+
+    summary = summary.sort_values(
+        ["Volume", "Traitement", "Moteur"]
+    ).reset_index(drop=True)
+
     return summary, valid_runs, excluded, report
 
 
@@ -146,10 +182,6 @@ with st.sidebar:
 
     st.title("Big Data Analytics")
 
-    st.caption(
-        "ENSA El Jadida | Projet académique"
-    )
-
     st.divider()
 
     st.header("Filtres")
@@ -173,11 +205,6 @@ with st.sidebar:
     )
 
     st.divider()
-
-    st.info(
-        "Les résultats proviennent des expériences "
-        "officielles réalisées sur MovieLens 1M."
-    )
 
     if st.button("Actualiser les données"):
 
@@ -220,10 +247,52 @@ if filtered.empty:
 def display_chart(fig):
 
     fig.update_layout(
-        font=dict(size=13),
-        legend_title_text="Moteur",
-        margin=dict(l=20, r=20, t=60, b=20),
-        height=420
+        template="plotly_white",
+        font=dict(
+            family="Arial, sans-serif",
+            size=13,
+            color="#334155"
+        ),
+        title=dict(
+            font=dict(
+                size=17,
+                color="#14243B"
+            ),
+            x=0.02
+        ),
+        paper_bgcolor="#FFFFFF",
+        plot_bgcolor="#FFFFFF",
+        legend=dict(
+            title_text="",
+            orientation="h",
+            yanchor="bottom",
+            y=1.02,
+            xanchor="left",
+            x=0
+        ),
+        margin=dict(
+            l=25,
+            r=25,
+            t=95,
+            b=35
+        ),
+        height=420,
+        hoverlabel=dict(
+            bgcolor="#FFFFFF",
+            font_size=13
+        )
+    )
+
+    fig.update_xaxes(
+        showgrid=False,
+        automargin=True,
+        linecolor="#CBD5E1"
+    )
+
+    fig.update_yaxes(
+        gridcolor="#E2E8F0",
+        zerolinecolor="#CBD5E1",
+        automargin=True
     )
 
     st.plotly_chart(
@@ -359,7 +428,8 @@ with overview:
     st.subheader("Meilleurs moteurs dans la sélection")
 
     best_indices = filtered.groupby(
-        ["Volume", "Traitement"]
+        ["Volume", "Traitement"],
+        observed=True
     )["mean_seconds"].idxmin()
 
     best = filtered.loc[
@@ -373,10 +443,25 @@ with overview:
         ]
     ].copy()
 
+    best = best.sort_values(
+        ["Volume", "Traitement"]
+    )
+
     st.dataframe(
-        best.round(3),
+        best,
         use_container_width=True,
-        hide_index=True
+        hide_index=True,
+        height=min(460, 36 + 35 * len(best)),
+        column_config={
+            "mean_seconds": st.column_config.NumberColumn(
+                "Temps moyen (s)",
+                format="%.2f"
+            ),
+            "speedup_vs_hive": st.column_config.NumberColumn(
+                "Speedup",
+                format="%.3f"
+            )
+        }
     )
 
     st.caption(
@@ -633,12 +718,6 @@ with stability:
         hide_index=True
     )
 
-    st.info(
-        "Une forte dispersion ne justifie pas la "
-        "suppression d'une mesure valide. "
-        "Les trois répétitions sont conservées."
-    )
-
 
 # ==========================================
 # TAB 5 - RAW DATA AND METHODOLOGY
@@ -649,9 +728,76 @@ with raw:
     st.subheader("Résumé statistique")
 
     st.dataframe(
-        filtered.round(4),
+        filtered,
         use_container_width=True,
-        hide_index=True
+        hide_index=True,
+        column_order=[
+            "Moteur",
+            "Traitement",
+            "Volume",
+            "repetitions",
+            "input_rows",
+            "output_rows",
+            "mean_seconds",
+            "median_seconds",
+            "min_seconds",
+            "max_seconds",
+            "std_seconds",
+            "cv_percent",
+            "mean_throughput_rows_s",
+            "mean_output_bytes",
+            "mean_application_count",
+            "speedup_vs_hive",
+            "time_reduction_vs_hive_percent",
+            "best_engine"
+        ],
+        column_config={
+            "repetitions": "Répétitions",
+            "input_rows": "Lignes en entrée",
+            "output_rows": "Lignes en sortie",
+            "mean_seconds": st.column_config.NumberColumn(
+                "Moyenne (s)",
+                format="%.2f"
+            ),
+            "median_seconds": st.column_config.NumberColumn(
+                "Médiane (s)",
+                format="%.2f"
+            ),
+            "min_seconds": st.column_config.NumberColumn(
+                "Minimum (s)",
+                format="%.2f"
+            ),
+            "max_seconds": st.column_config.NumberColumn(
+                "Maximum (s)",
+                format="%.2f"
+            ),
+            "std_seconds": st.column_config.NumberColumn(
+                "Écart-type (s)",
+                format="%.2f"
+            ),
+            "cv_percent": st.column_config.NumberColumn(
+                "CV (%)",
+                format="%.2f"
+            ),
+            "mean_throughput_rows_s":
+                st.column_config.NumberColumn(
+                    "Débit (lignes/s)",
+                    format="%.2f"
+                ),
+            "mean_output_bytes": "Taille moyenne (octets)",
+            "mean_application_count": "Applications YARN",
+            "speedup_vs_hive":
+                st.column_config.NumberColumn(
+                    "Speedup",
+                    format="%.3f"
+                ),
+            "time_reduction_vs_hive_percent":
+                st.column_config.NumberColumn(
+                    "Réduction du temps (%)",
+                    format="%.2f"
+                ),
+            "best_engine": "Meilleur temps"
+        }
     )
 
     st.download_button(
@@ -732,9 +878,4 @@ with raw:
 # FOOTER
 # ==========================================
 
-st.divider()
 
-st.caption(
-    "Étude comparative Apache Tez, Spark et Pig "
-    "| ENSA El Jadida | Big Data"
-)
