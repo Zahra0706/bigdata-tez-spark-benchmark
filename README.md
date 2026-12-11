@@ -449,4 +449,3 @@ echantillonnage aleatoire representatif.
 
 ---
 
-Projet en cours de developpement.
