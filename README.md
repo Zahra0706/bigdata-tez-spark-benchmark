@@ -429,7 +429,7 @@ echantillonnage aleatoire representatif.
 - [x] Implementation des traitements comparatifs
 - [x] Automatisation du benchmark
 - [x] Pipeline ETL Airflow
-- [ ] Dashboard Streamlit
+- [x] Dashboard Streamlit
 
 ## 19. References
 
@@ -446,6 +446,3 @@ echantillonnage aleatoire representatif.
 ## 20. Auteurs
 - CHOKRI Zahra
 - RAZZOUK Majda
-
----
-
